@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P5.js Creative Coding Framework</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #1a1a1a;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        #container {
+            display: flex;
+            height: 100vh;
+        }
+        
+        #controls {
+            width: 300px;
+            background: #2d2d2d;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            border-right: 2px solid #444;
+        }
+        
+        #canvas-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+        }
+        
+        .control-group {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #3a3a3a;
+            border-radius: 8px;
+            border: 1px solid #555;
+        }
+        
+        .control-group h3 {
+            margin: 0 0 10px 0;
+            color: #6366f1;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 4px;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            margin: 8px 0;
+        }
+        
+        .info {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+        
+        #fps-counter {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #0f0;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="controls">
+            <h2 style="margin-top: 0; color: #f59e0b;">🎨 Creative Controls</h2>
+            
+            <div class="control-group">
+                <h3>🖼️ Canvas</h3>
+                <button onclick="toggleFullscreen()">Toggle Fullscreen</button>
+                <button onclick="saveFrame()">Save Frame</button>
+                <button onclick="clearCanvas()">Clear Canvas</button>
+                <div class="info">Canvas: <span id="canvas-info">800x600</span></div>
+            </div>
+            
+            <div class="control-group">
+                <h3>🎵 Audio</h3>
+                <button onclick="toggleAudio()">Start Audio</button>
+                <button onclick="playTone()">Play Tone</button>
+                <label>Volume: <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5" onchange="setVolume(this.value)"></label>
+                <div class="info">Audio Context: <span id="audio-status">Suspended</span></div>
+            </div>
+            
+            <div class="control-group">
+                <h3>🎮 Interaction</h3>
+                <label>Mouse X: <span id="mouse-x">0</span></label><br>
+                <label>Mouse Y: <span id="mouse-y">0</span></label><br>
+                <label>Frame Rate: <span id="frame-rate">60</span></label>
+                <div class="info">Click and drag on canvas to interact</div>
+            </div>
+            
+            <div class="control-group">
+                <h3>🎨 Presets</h3>
+                <select id="presetSelect">
+                    <option value="mouse-fireworks">Mouse Fireworks</option>
+                </select>
+            </div>
+        </div>
+        
+        <div id="canvas-container">
+            <!-- P5.js canvas will be inserted here -->
+        </div>
+    </div>
+    
+    <div id="fps-counter">FPS: <span id="fps">0</span></div>
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <!-- Audio libraries disabled for visual-only mode -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/addons/p5.sound.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script src="./js/main.js"></script>
+    <script src="./js/audio-engine.js"></script>
+    <script src="./js/graphics-engine.js"></script>
+    <script src="./js/presets.js"></script>
+</body>
+</html>
